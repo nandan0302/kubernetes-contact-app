@@ -12,6 +12,18 @@
 
 ## Request flow
 
+```mermaid
+flowchart TD
+    U[Browser / Client] -->|HTTP :32514| NP[EC2 NodePort Service]
+    NP --> NG[NGINX Gateway data plane]
+    NG --> GW[Gateway: nginx-gateway :80]
+    GW -->|Path /| FS[Frontend Service :80]
+    GW -->|Path /api| BS[Backend Service :80]
+    BS -->|targetPort 5000| API[Express backend]
+    API -->|MongoDB Service :27017| DB[(MongoDB)]
+    DB --> PV[5Gi local PV / PVC]
+```
+
 ```text
 Browser / Client
       |
