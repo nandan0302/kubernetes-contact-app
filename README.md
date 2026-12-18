@@ -124,13 +124,39 @@ These are summarized as project lessons. They are intentionally documented as te
 
 **Lesson:** Record runtime versions per node, validate CRI connectivity after upgrades, and distinguish a container-runtime problem from a host security-policy or controller compatibility problem. The final documented runtime is 2.4.3.
 
-### 3. MongoDB user authentication and permissions
+### 3. MongoDB startup, filesystem permissions and user authentication
 
-**Challenge:** MongoDB authentication and application credentials must agree. Incorrect or mismatched credentials can prevent the backend from authenticating and using the intended database.
+**Challenge:** The MongoDB Pod was reported as Running, but the MongoDB server was not listening on its expected port (27017). This showed that Pod status alone was not enough to confirm that the database process was ready to accept connections. The investigation also identified a permissions mismatch between the container process and the mounted persistent-volume directory.
 
-**Investigation and resolution:** The Helm deployment uses a Kubernetes Secret for MongoDB root credentials and application configuration for the database connection. The final project validation recorded the backend connecting successfully to MongoDB and successful Create/Read checks against the `contactdb` database.
+**Investigation and resolution:** The MongoDB container needed the correct Linux user/group ownership to access its data directory on the mounted volume. We added a Kubernetes Pod security context with `runAsUser: 999` and `fsGroup: 999`, matching the MongoDB image's expected user/group identity. This allowed the process to access the mounted database directory correctly. MongoDB credentials and the backend Secret/environment configuration were then kept consistent.
 
-**Lesson:** Keep Secret key names, environment-variable references, MongoDB initialization credentials and application connection settings consistent. Never commit actual Secret values, passwords or encoded credentials to Git.
+Example security-context configuration used for the MongoDB workload:
+
+```yaml
+spec:
+  template:
+    spec:
+      securityContext:
+        runAsUser: 999
+        fsGroup: 999
+      containers:
+        - name: mongodb
+          image: mongo:7.0.50-jammy
+```
+
+**Verification:** Check more than the Pod phase. Confirm the MongoDB process is listening on port 27017, inspect its logs, and verify the Service endpoint and backend connection:
+
+```bash
+kubectl get pod -n contact-app-helm-lab -o wide
+kubectl logs -n contact-app-helm-lab <mongodb-pod-name>
+kubectl exec -n contact-app-helm-lab <mongodb-pod-name> -- id
+kubectl exec -n contact-app-helm-lab <mongodb-pod-name> -- sh -c 'ss -lntp | grep 27017'
+kubectl get svc,endpoints -n contact-app-helm-lab
+```
+
+The final project validation recorded the backend connecting successfully to MongoDB and successful Create/Read checks against the `contactdb` database.
+
+**Lesson:** A Pod in `Running` state does not guarantee that the application inside it is listening or healthy. Check container logs, process state, listening ports, mounted-volume permissions, security context, Service endpoints and application-level connectivity. Keep Secret key names, environment-variable references and MongoDB credentials consistent. Never commit actual Secret values, passwords or encoded credentials to Git.
 
 ### 4. AWS infrastructure limitations
 
