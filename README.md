@@ -52,8 +52,8 @@ A multi-tier Contact application deployed on a self-managed Kubernetes cluster b
 
 ## Repository contents
 
-- [Project documentation](docs/Kubernetes_Contact_App_Project_Documentation.docx) — architecture, environment, Helm deployment, Gateway API routing, storage and validation evidence.
-- [Kubernetes cluster installation guide](docs/Kubernetes_Cluster_Installation_Guide_With_Gateway_API.docx) — cluster build guide with the Gateway API installation addendum.
+- [Project documentation](docs/project-documentation.md) — architecture, environment, Helm deployment, Gateway API routing, storage and validation evidence.
+- [Kubernetes cluster installation guide](docs/kubernetes-cluster-installation-guide.md) — cluster build guide with the Gateway API installation addendum.
 - [Gateway API installation guide](docs/gateway-api-installation-guide.md) — focused, project-specific Gateway API procedure.
 - [Architecture notes](architecture/architecture.md) — request flow and component responsibilities.
 - [Screenshots](screenshots/) — selected evidence from the final Helm-managed implementation.
