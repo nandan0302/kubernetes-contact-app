@@ -146,7 +146,7 @@ These are summarized as project lessons. They are intentionally documented as te
 
 ## Screenshots and evidence policy
 
-The screenshots included in this repository are selected from the supplied project documentation and show final implementation evidence. Historical troubleshooting attempts are not placed in the evidence folders. No screenshot is fabricated, and no secret values, private keys, tokens or unrestricted security-group details should be committed.
+The screenshot folders are organized by evidence category. Their README files describe what belongs in each folder; the original screenshot image files have not yet been uploaded. Add only genuine final-state screenshots from the project documentation. Historical troubleshooting screenshots are intentionally excluded. Do not commit secret values, private keys, tokens or unrestricted security-group details.
 
 ## Important operational notes
 
