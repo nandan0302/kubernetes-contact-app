@@ -6,7 +6,7 @@ A multi-tier Contact application deployed on a self-managed Kubernetes cluster b
 
 ## Architecture
 
-![Contact App architecture](architecture/kubernetes-contact-app-architecture.png)
+See the [architecture diagram and request flow](architecture/architecture.md).
 
 ### Request flow
 
